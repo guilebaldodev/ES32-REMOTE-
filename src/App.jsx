@@ -36,22 +36,25 @@ export default function App() {
       const angle = data.angle.degree;
       if (angle > 45 && angle < 135) send("forward");
       else if (angle > 225 && angle < 315) send("backward");
-      else if (angle > 135 && angle < 225) send("left");
-      else send("right");
+      else if (angle > 135 && angle < 225) send("right");
+      else send("left");
     });
 
     joystick.on("end", () => send("stop"));
   }, []);
 
   return (
+    <div className="container">
+
     <div className="screen">
-      <h1 className="title">ESP32 Car</h1>
+      <h1 className="title">ESP32 REMOTE CAR</h1>
 
       <div className="joystick-container">
         <div ref={zoneRef} className="joystick-zone" />
       </div>
 
       <p className="hint">Mantén presionado y arrastra para mover el carrito</p>
+    </div>
     </div>
   );
 }
