@@ -1,67 +1,333 @@
-/* ===== UI GENERAL ===== */
-body, html, #root {
-  margin: 0;
-  padding: 0;
+:root {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow2: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --primary: #2563eb;
+  --primaryHover: #1d4ed8;
+  --danger: #ef4444;
+  --ok: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
   height: 100%;
-  background: #0e0f13;
-  font-family: "Poppins", sans-serif;
-  max-width: 100vw !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.screen {
+  width: min(1100px, 100%);
+  display: grid;
+  gap: 16px;
+}
+
+.topbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow2);
+}
+
+.brand {
+  display: grid;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--danger);
+}
+
+.dot.ok {
+  background: var(--ok);
+}
+
+.dot.bad {
+  background: var(--danger);
+}
+
+.statusText {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.btn:hover {
+  filter: brightness(0.98);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btnGhost {
+  background: #fff;
+}
+
+.btnPrimary {
+  background: var(--primary);
+  border-color: var(--primary);
   color: #fff;
 }
 
-.container{
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.btnPrimary:hover {
+  background: var(--primaryHover);
+  border-color: var(--primaryHover);
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow2);
+  display: grid;
+  gap: 12px;
+}
+
+.panelHeader {
+  display: grid;
+  gap: 4px;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 16px;
+}
+
+.panelSub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.videoCard {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+.videoFrame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+}
+
+.videoFrame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
+  border: 0;
 }
 
-/* Pantalla estilo HUD */
-.screen {
-  width: 500px;
-  border-radius: 5px;
-  height: auto;
-  background: linear-gradient(#0d0f14, #10131a);
-  padding: 20px;
-  box-shadow: 0 0 40px rgba(0,255,255,0.4);
-  border-right: 3px solid #00eaff;
+/* =========================
+   JOYSTICK (FIX DEFINITIVO)
+   ========================= */
+.joystickContainer {
+  position: relative;
+  overflow: hidden; /* evita que nipple se salga */
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #fafafa;
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  padding: 14px;
 }
 
-/* Título neon */
-.title {
-  width: 100%;
-  text-align: center;
-  font-size: 28px;
-  font-weight: 700;
-  text-shadow: 0 0 15px #00eaff;
-  margin-bottom: 25px;
-  gap:10px;
+.joystickZone {
+  position: relative; /* ancla nipple */
+  width: 260px;
+  height: 260px;
 }
 
-/* Contenedor del joystick */
-.joystick-container {
-  width: 100%;
-  height: 330px;
-  background: rgba(20,20,20,0.9);
-  border-radius: 25px;
-  box-shadow: 0 0 25px rgba(0,255,255,0.25) inset;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom:15px;
+/* evita que los elementos internos de nipple floten raro */
+.joystickZone .nipple,
+.joystickZone .front,
+.joystickZone .back {
+  position: absolute;
 }
 
-/* Zona exacta donde nipple renderiza */
-.joystick-zone {
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-  filter: drop-shadow(0 0 25px rgba(0,255,255,0.5));
-}
-
-/* Texto inferior */
 .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Modal */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.5);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 50;
+}
+
+.modal {
+  width: min(720px, 100%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 15px;
+}
+
+.iconBtn {
+  border: 1px solid var(--border);
+  background: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.modalBody {
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  padding: 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   font-size: 14px;
-  opacity: .75;
-  text-align:center;
+  outline: none;
+}
+
+.input:focus {
+  border-color: rgba(37, 99, 235, 0.55);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.smallNote {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.modalFooter {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  gap: 10px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.joystickContainer {
+  background: #f1f5f9; /* antes #fafafa */
+}
+.joystickZone {
+  border-radius: 999px;
+  border: 1px dashed #d1d5db;
+  background: #ffffff;
+}
+
+
+/* Colores del joystick (nipplejs) */
+.joystickZone .back {
+  background: rgba(17, 24, 39, 0.12) !important;
+  border: 1px solid rgba(17, 24, 39, 0.18) !important;
+}
+
+.joystickZone .front {
+  background: rgba(37, 99, 235, 0.25) !important;
+  border: 1px solid rgba(37, 99, 235, 0.35) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08) !important;
 }
